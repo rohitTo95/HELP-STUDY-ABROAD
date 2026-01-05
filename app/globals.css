@@ -1,8 +1,24 @@
 @import "tailwindcss";
 
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* Monochrome Design System Colors */
+  --color-white: #FFFFFF;
+  --color-black: #000000;
+  --color-gray-light: #B0B0B0;
+  --color-gray-mid: #7D7D7D;
+  --color-gray-dark: #4D4D4D;
+  --color-divider: #E0E0E0;
+  --color-bg-alt: #F5F5F5;
+  --color-bg-hover: #F0F0F0;
+  --color-border: #D1D1D1;
 }
 
 @theme inline {
@@ -12,15 +28,36 @@
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+p, span, a, li, div, section, article, button, input, textarea {
+    font-family: 'Arial', sans-serif;
+    line-height: 1.6;
+}
+
+/* For Left and Right Spacing of the web page  */
+/* Fallback for older browsers */
+.default-inner-spacing-left {
+  padding-left: 1rem;
+}
+
+.default-inner-spacing-right {
+  padding-right: 1rem;
+}
+
+/* Modern browsers */
+@supports (padding: clamp(1rem, 5vw, 10rem)) {
+  .default-inner-spacing-left {
+    padding-left: clamp(1rem, 5vw, 10rem);
+  }
+
+  .default-inner-spacing-right {
+    padding-right: clamp(1rem, 5vw, 10rem);
+  }
 }

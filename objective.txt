@@ -1,0 +1,135 @@
+Objective:
+To assess the candidate’s practical skills in building a modern, responsive, and efficient web application using Next.js, Zustand, MUI, and integrating REST APIs.
+
+
+Instructions for Candidates
+
+* You must create a new Next.js project.
+* Use Material-UI (MUI) for UI components.
+* Use Zustand for state management.
+* All backend data must come from the public API:
+  https://dummyjson.com/
+* After completion, create a public GitHub repo, push your project, and share the link.
+* Prioritize correctness, clean code, organization, and responsive UI.
+* If any part is incomplete, document what’s done and what’s pending.
+
+---
+
+Part 1: Frontend Development (2 Hours)
+
+1a. Authentication (30 minutes)
+
+Use DummyJSON’s built-in auth API:
+`POST https://dummyjson.com/auth/login`
+
+Tasks:
+
+* Build an admin login page using MUI.
+* Call the DummyJSON login API and authenticate the user.
+* use nextAuth for login & Store the token in Zustand state (and optionally localStorage).
+* Redirect authenticated users to the dashboard.
+* Protect dashboard routes so unauthenticated users cannot access them.
+
+---
+
+1b. Users List + Single User View (45 minutes)
+
+Users List Page
+
+Use DummyJSON API:
+
+* List Users: `GET https://dummyjson.com/users?limit=10&skip=0`
+* Search Users: `GET https://dummyjson.com/users/search?q=...`
+
+Requirements:
+
+* Display list of users in a responsive MUI table or card UI.
+* Implement:
+
+  * Pagination using `limit` and `skip`
+  * Search filter
+* Show user’s name, email, gender, phone, and company.
+
+### Single User Page
+
+Use:
+`GET https://dummyjson.com/users/{id}`
+
+Requirements:
+
+* Show full user details in a clean, organized MUI layout.
+* Provide a “Back to Users” link.
+
+---
+
+1c. Products List + Single Product View (45 minutes)
+
+Products List Page
+
+Use:
+
+* Products: `GET https://dummyjson.com/products?limit=10&skip=0`
+* Search: `GET https://dummyjson.com/products/search?q=...`
+* Category filter: `GET https://dummyjson.com/products/category/{category}`
+
+Requirements:
+
+* Display products in a responsive MUI grid layout.
+* Implement:
+
+  * **Pagination**
+  * **Search bar**
+  * **Category filter dropdown**
+* Show product image, title, price, category, rating.
+
+Single Product Page
+
+Use:
+`GET https://dummyjson.com/products/{id}`
+
+Requirements:
+
+* Display full product details (images carousel, description, specs).
+* Provide “Back to Products” link.
+
+---
+
+Part 2: State Management with Zustand (30 minutes)
+
+Tasks:
+
+* Use Zustand to manage:
+
+  * User authentication state
+  * Users data state
+  * Products data state
+* Implement async actions inside Zustand store for API calls.
+* Explain in a comment or README **why Zustand was chosen** (simplicity, small footprint, built-in async actions, better than Redux for small–medium apps).
+
+---
+
+Part 3: UI/UX & Optimization (30 minutes)
+
+3a. UI & Responsiveness
+
+* Entire UI must use Material-UI.
+* Ensure responsive layouts for:
+
+  * Login page
+  * Users list page
+  * Products list page
+  * Detail pages
+
+3b. Performance Optimization
+
+* Use React.memo where beneficial.
+* Use `useCallback` / `useMemo` to reduce unnecessary re-renders.
+* Use API-side pagination instead of loading large lists.
+
+3c. Client-Side Caching
+
+* Cache list results using Zustand or localStorage to avoid repeat API calls.
+* Add comments explaining:
+
+  * Why caching is useful
+  * What caching strategy you implemented
